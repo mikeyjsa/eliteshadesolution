@@ -7,6 +7,7 @@ import { DATA_DIR, DB_FILE } from "./storage-paths";
 import { maybeCreateHourlyBackup } from "./backups";
 import { decryptStoredText, encryptStoredText, isEncryptedPayload, isEncryptionEnabled } from "./data-crypto";
 import { hashPassword, isPasswordHash } from "./passwords";
+import { migrateSalesContacts } from "./sales-contact";
 
 let writing: Promise<void> = Promise.resolve();
 const LOCK_FILE = `${DB_FILE}.lock`;
@@ -55,6 +56,7 @@ async function readDB(): Promise<DB> {
 }
 
 async function writeDB(db: DB): Promise<void> {
+  migrateSalesContacts(db);
   await fs.mkdir(DATA_DIR, { recursive: true });
   const tempFile = `${DB_FILE}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp`;
   await fs.writeFile(tempFile, encryptStoredText(JSON.stringify(db, null, 2)), "utf8");
@@ -89,11 +91,13 @@ async function acquireFileLock(): Promise<() => Promise<void>> {
 async function ensure(): Promise<DB> {
   try {
     let { db, needsEncryption } = await readSnapshot();
-    if (needsEncryption || migratePasswordHashes(db)) {
+    const salesUpdated = migrateSalesContacts(db);
+    if (needsEncryption || salesUpdated || migratePasswordHashes(db)) {
       const release = await acquireFileLock();
       try {
         ({ db, needsEncryption } = await readSnapshot());
-        if (migratePasswordHashes(db) || needsEncryption) await writeDB(db);
+        const salesChanged = migrateSalesContacts(db);
+        if (migratePasswordHashes(db) || needsEncryption || salesChanged) await writeDB(db);
       } finally {
         await release();
       }

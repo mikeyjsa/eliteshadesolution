@@ -1,6 +1,7 @@
 import ContactForm from "@/components/ContactForm";
 import { PageHero, PhotoFrame, SITE_PHOTOS } from "@/components/SitePhotos";
 import { getDB } from "@/lib/db";
+import { SALES_PHONE, SALES_WHATSAPP } from "@/lib/sales-contact";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -16,8 +17,8 @@ export default async function Contact() {
   const info = {
     sales_name: block?.meta.sales_name || s.sales_name || "Jean-Pierre Miller",
     sales_role: block?.meta.sales_role || s.sales_role || "Sales",
-    sales_phone: block?.meta.sales_phone || s.sales_phone || "071 581 4268",
-    sales_whatsapp: block?.meta.sales_whatsapp || s.sales_whatsapp || s.whatsapp || "27715814268",
+    sales_phone: block?.meta.sales_phone || s.sales_phone || SALES_PHONE,
+    sales_whatsapp: block?.meta.sales_whatsapp || s.sales_whatsapp || s.whatsapp || SALES_WHATSAPP,
     marketing_name: block?.meta.marketing_name || s.marketing_name || "Michael Theron",
     marketing_role: block?.meta.marketing_role || s.marketing_role || "Marketing / Online sales",
     marketing_phone: block?.meta.marketing_phone || s.marketing_phone || "060 949 1197",

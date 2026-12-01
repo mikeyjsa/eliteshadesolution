@@ -12,6 +12,7 @@ import type {
 } from "./types";
 import { calcQuote, ratesFromPricing } from "./quote-engine";
 import { randomBytes } from "crypto";
+import { SALES_PHONE, SALES_WHATSAPP } from "./sales-contact";
 
 function isoDaysAgo(d: number): string {
   return new Date(Date.now() - d * 86400000).toISOString();
@@ -47,11 +48,11 @@ const SETTINGS: Settings = {
   smtp_secure: true,
   smtp_user: "sales@eliteshadesolutions.co.za",
   smtp_pass: "",
-  whatsapp: "27715814268",
+  whatsapp: SALES_WHATSAPP,
   sales_name: "Jean-Pierre Miller",
   sales_role: "Sales",
-  sales_phone: "071 581 4268",
-  sales_whatsapp: "27715814268",
+  sales_phone: SALES_PHONE,
+  sales_whatsapp: SALES_WHATSAPP,
   marketing_name: "Michael Theron",
   marketing_role: "Marketing / Online sales",
   marketing_phone: "060 949 1197",
@@ -297,8 +298,8 @@ export function seedDB(): DB {
       meta: {
         sales_name: "Jean-Pierre Miller",
         sales_role: "Sales",
-        sales_phone: "071 581 4268",
-        sales_whatsapp: "27715814268",
+        sales_phone: SALES_PHONE,
+        sales_whatsapp: SALES_WHATSAPP,
         marketing_name: "Michael Theron",
         marketing_role: "Marketing / Online sales",
         marketing_phone: "060 949 1197",

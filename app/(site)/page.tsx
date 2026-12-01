@@ -9,6 +9,7 @@ import { ratesFromPricing } from "@/lib/quote-engine";
 import { zar } from "@/lib/format";
 import { readBlockMeta, readBlockItems } from "@/lib/page-blocks";
 import { absUrl, gatewayEnabled, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { SALES_PHONE } from "@/lib/sales-contact";
 
 // Default content — overridden by CMS blocks from /admin/content → Page Blocks
 const D_TESTIMONIALS = [
@@ -81,7 +82,7 @@ export default async function Home() {
         "@type": "ContactPoint",
         contactType: "sales",
         name: contactBlock?.meta.sales_name || s.sales_name || "Jean-Pierre Miller",
-        telephone: (contactBlock?.meta.sales_phone || s.sales_phone) ? `+27 ${(contactBlock?.meta.sales_phone || s.sales_phone || "").replace(/\D/g, "").replace(/^0/, "")}` : "+27 67 618 2422",
+        telephone: `+${(contactBlock?.meta.sales_phone || s.sales_phone || SALES_PHONE).replace(/\D/g, "").replace(/^0/, "27")}`,
         email: contactBlock?.meta.sales_email || s.sales_email || s.email_from || "sales@eliteshadesolutions.co.za",
       },
       {

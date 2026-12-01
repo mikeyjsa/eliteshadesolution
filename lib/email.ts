@@ -4,6 +4,7 @@
 import { getDB, mutate, uid } from "./db";
 import type { EmailLog } from "./types";
 import { promises as fs } from "fs";
+import { SALES_PHONE } from "./sales-contact";
 
 export function render(tpl: string, vars: Record<string, string>): string {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? "");
@@ -52,7 +53,7 @@ export function buildHtml(
 ): string {
   const contact = footer ?? {
     salesName: "Jean-Pierre Miller",
-    salesPhone: "071 581 4268",
+    salesPhone: SALES_PHONE,
     marketingName: "Michael Theron",
     marketingPhone: "060 949 1197",
     salesEmail: "sales@eliteshadesolutions.co.za",
@@ -196,13 +197,9 @@ export async function sendEmail(to: string, subject: string, body: string, cta?:
   const key = envString("ELITE_RESEND_API_KEY") || db.settings.resend_api_key?.trim();
   const from = envString("ELITE_EMAIL_FROM") || db.settings.email_from || "sales@eliteshadesolutions.co.za";
   const fromName = db.settings.company_name || "Elite Shade Solutions";
-  const configuredSalesPhone = db.settings.sales_phone?.trim() || "";
-  const salesPhone = !configuredSalesPhone || configuredSalesPhone.replace(/\D/g, "") === "0676182422"
-    ? "071 581 4268"
-    : configuredSalesPhone;
   const html = buildHtml(subject, body, fromName, from, {
     salesName: db.settings.sales_name || "Jean-Pierre Miller",
-    salesPhone,
+    salesPhone: db.settings.sales_phone?.trim() || SALES_PHONE,
     marketingName: db.settings.marketing_name || "Michael Theron",
     marketingPhone: db.settings.marketing_phone || "060 949 1197",
     salesEmail: db.settings.sales_email || from,

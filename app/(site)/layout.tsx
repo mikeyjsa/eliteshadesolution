@@ -35,7 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         legalNote={footer?.meta.legal_note}
         salesName={contact?.meta.sales_name}
         salesRole={contact?.meta.sales_role}
-        salesPhone={contact?.meta.sales_phone}
+        salesPhone={contact?.meta.sales_phone || s.sales_phone}
         marketingName={contact?.meta.marketing_name}
         marketingRole={contact?.meta.marketing_role}
         marketingPhone={contact?.meta.marketing_phone}

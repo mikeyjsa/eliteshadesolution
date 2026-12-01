@@ -3,6 +3,15 @@ import { expect, test } from "@playwright/test";
 const publicRoutes = ["/", "/quote", "/shade-sails", "/how-it-works", "/gallery", "/blog", "/about", "/contact"];
 
 test.describe("public site", () => {
+  test("public contact details use the current sales number", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("footer")).toContainText("076 865 1207");
+    expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain("+27768651207");
+    await page.goto("/contact");
+    await expect(page.getByRole("link", { name: /WhatsApp sales/i })).toHaveAttribute("href", "https://wa.me/27768651207");
+    await expect(page.locator("body")).not.toContainText(/071 581 4268|067 618 2422/);
+  });
+
   test("homepage serves dedicated browser and Apple icons", async ({ page, request }) => {
     await page.goto("/");
     for (const [rel, path, format] of [
